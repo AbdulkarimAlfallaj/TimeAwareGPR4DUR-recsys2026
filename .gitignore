@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.venv/
+
+# Virtualenv artifacts
+bin/
+lib/
+lib64/
+include/
+pyvenv.cfg
+
+# Raw and preprocessed data (download per docs/REPRODUCING.md)
+data_raw/
+data/
+
+# Experiment outputs (curated results are whitelisted below)
+results/*
+!results/summary_table.md
+!results/*.json
+tune_gpr/
+
+# Documents and build artifacts
+*.pdf
+*.docx
+*.pptx
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml

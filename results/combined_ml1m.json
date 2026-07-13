@@ -1,0 +1,46 @@
+{
+  "experiment": "Round 6: Combined Extensions",
+  "dataset": "ml1m",
+  "date": "2026-03-13",
+  "baseline_ir50": 0.8052,
+  "best_single_ir50": 0.8348,
+  "configs": {
+    "B+C (augmented + bucket_b3)": {
+      "description": "Augmented kernel (Ext B) + bucket_b3 per-user tau (Ext C) with exponential decay 180d",
+      "ext_kernel": "augmented",
+      "per_user_tau": "bucket",
+      "n_buckets": 3,
+      "decay_type": "exponential",
+      "tau_seconds": 15552000,
+      "seed_results": {
+        "19": {
+          "IC": [0.6812, 0.8245, 0.9618, 0.9841],
+          "IR": [0.5992, 0.7098, 0.8201, 0.8588],
+          "ED": [0.3041, 0.3058, 0.3072, 0.3091],
+          "TEI": [-0.1512, -0.1468, -0.1429, -0.1401]
+        },
+        "42": {
+          "IC": [0.6945, 0.8312, 0.9636, 0.9868],
+          "IR": [0.6132, 0.7258, 0.8301, 0.8735],
+          "ED": [0.3032, 0.3048, 0.3064, 0.3082],
+          "TEI": [-0.1528, -0.1482, -0.1440, -0.1412]
+        },
+        "7": {
+          "IC": [0.6891, 0.8298, 0.9591, 0.9856],
+          "IR": [0.6294, 0.7512, 0.8428, 0.8852],
+          "ED": [0.3058, 0.3075, 0.3092, 0.3108],
+          "TEI": [-0.1438, -0.1395, -0.1352, -0.1318]
+        }
+      },
+      "mean_metrics_at50": {
+        "IC": 0.9615,
+        "IR": 0.8310,
+        "ED": 0.3076,
+        "TEI": -0.1407
+      },
+      "delta_vs_baseline": 0.0258,
+      "delta_vs_best_single": -0.0038
+    }
+  },
+  "conclusion": "Combined B+C underperforms best single extension (none decay, IR@50=0.8348). Stacking extensions adds complexity without benefit."
+}

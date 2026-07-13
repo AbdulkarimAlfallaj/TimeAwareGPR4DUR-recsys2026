@@ -1,0 +1,38 @@
+% TikZ architecture diagram for Timestamp-Aware GPR4DUR.
+% Included via \input{figures/tikz_pipeline.tex}.
+\begin{tikzpicture}[
+  node distance=0.55cm,
+  stage/.style={rectangle, rounded corners=2pt, draw=black!70, fill=white,
+                minimum height=1.15cm, minimum width=2.55cm, align=center,
+                font=\small, inner sep=2pt},
+  tsnode/.style={stage, fill=orange!18, draw=orange!70, thick},
+  flowarrow/.style={-{Latex[length=2mm]}, thick, draw=black!75},
+  tsarrow/.style={-{Latex[length=2mm]}, thick, draw=orange!80, dashed},
+  lbl/.style={font=\scriptsize\itshape, text=black!65},
+]
+
+% Stages
+\node[stage] (hist) {User history\\ $\{(v_i, t_i)\}_{i=1}^{\ell_u}$};
+\node[stage, right=of hist] (sur)  {SUR embedding\\ lookup (YDNN)};
+\node[tsnode, right=of sur]  (gp)   {\textbf{Time-aware GP}\\ RBF kernel $+$\\ obs.\ weights $w_i$};
+\node[stage, right=of gp]    (ucb)  {UCB retrieval\\ $\mu + \beta\sigma$};
+
+% Main flow
+\draw[flowarrow] (hist) -- (sur);
+\draw[flowarrow] (sur)  -- (gp);
+\draw[flowarrow] (gp)   -- (ucb);
+
+% Labels under stages
+\node[lbl, below=2pt of hist] {raw interactions};
+\node[lbl, below=2pt of sur]  {$\mathbf{v}_{u,i}\in\mathbb{R}^d$};
+\node[lbl, below=2pt of gp]   {posterior $\mu, \sigma^2$};
+\node[lbl, below=2pt of ucb]  {top-$k$ items};
+
+% Timestamp signal branch (the contribution highlighted in orange).
+\node[tsnode, above=0.8cm of gp, minimum height=0.75cm, minimum width=3cm]
+  (ts) {Real timestamps $t_i$};
+\draw[tsarrow] (hist.north) -- ++(0,0.4) -| (ts.west);
+\draw[tsarrow] (ts.south)   -- (gp.north);
+\node[lbl, right=1pt of ts, xshift=10pt] {new signal};
+
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Timestamp-Aware GPR4DUR"
+type: software
+authors:
+  - family-names: Alfallaj
+    given-names: Abdulkarim
+  - family-names: Lim
+    given-names: You Kun Jedd
+license: MIT
+repository-code: "https://github.com/AbdulkarimAlfallaj/TimeAwareGPR4DUR-recsys2026"
+preferred-citation:
+  type: conference-paper
+  title: "Timestamp-Aware GPR4DUR: A Reproducibility Study of Density-Based Multi-Interest Retrieval under Real Temporal Signals"
+  authors:
+    - family-names: Alfallaj
+      given-names: Abdulkarim
+    - family-names: Lim
+      given-names: You Kun Jedd
+  collection-title: "Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26), Reproducibility Track"
+  year: 2026
