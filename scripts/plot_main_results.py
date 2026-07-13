@@ -112,7 +112,7 @@ def main() -> None:
             color="white",
         )
 
-    axes[0].set_ylabel("Interest Recall @ 50", fontsize=10)
+    axes[0].set_ylabel("Interest Relevance @ 50", fontsize=10)
     fig.suptitle(
         "Timestamp routing + co-tuned GP parameters vs. reproduced baseline (IR@50, 3 seeds)",
         fontsize=10.5,
